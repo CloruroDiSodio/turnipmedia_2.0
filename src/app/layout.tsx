@@ -9,6 +9,19 @@ import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
 import "../vendor/bootstrap-4.3.1.min.css";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../index.scss";
+// The root not-found page is part of every route's tree, so Next.js preloads
+// its stylesheets on every page: the 404's own, TextLink's, and the (main)
+// layout's (header menu, menu links, background toggle), since the 404 renders
+// inside that layout. Wherever those styles are not otherwise used (any page
+// but the 404 and the home page; the goat and appetta pages for the layout),
+// Chrome then warns "preloaded but not used". Bundling them with the global
+// CSS costs the same bytes (the preload downloaded them anyway) and keeps the
+// console clean.
+import "../components/atoms/TextLink/TextLink.scss";
+import "../components/atoms/MenuLink/MenuLink.scss";
+import "../components/atoms/BackgroundToggle/BackgroundToggle.scss";
+import "../components/molecules/HeaderMenu/HeaderMenu.scss";
+import "../components/pages/NotFound/NotFound.scss";
 
 // Self-hosted at build time by next/font: no request to Google Fonts at
 // runtime (no visitor IP sent to a third party, no external origin in the
