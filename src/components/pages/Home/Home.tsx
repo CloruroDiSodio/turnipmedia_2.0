@@ -37,7 +37,7 @@ const structuredData = {
             jobTitle: "Senior Frontend Engineer",
             description: HOME_DESCRIPTION,
             url: `${SITE_URL}/`,
-            image: `${SITE_URL}/home/portrait.jpg`,
+            image: `${SITE_URL}/home/portrait.webp`,
             worksFor: { "@type": "Organization", name: "TrueLayer", url: "https://truelayer.com/" },
             workLocation: { "@type": "Place", name: "Milan, Italy" },
             knowsAbout: [

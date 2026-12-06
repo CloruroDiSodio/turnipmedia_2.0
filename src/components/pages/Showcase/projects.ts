@@ -3,8 +3,9 @@ export interface Project {
     description: string;
     // Internal route ("/goat") or full URL ("https://...").
     href: string;
-    // Preview image or GIF, served from public/showcase/. The CSP only allows
-    // same-origin images, so external screenshots have to be copied there.
+    // Preview image, served from public/showcase/ as WebP (animated for the
+    // moving ones). The CSP only allows same-origin images, so external
+    // screenshots have to be copied there.
     preview: string;
     // Still frame shown instead of an animated preview when the visitor
     // asks for reduced motion.
@@ -30,7 +31,7 @@ const projects: Project[] = [
         description:
             "The brand guide for this site: a pixel turnip mascot that doubles as logo and favicon, a soft palette with its contrast checked against WCAG, one pixel typeface, and the components, motion and voice everything shares.",
         href: "/showcase/brand/",
-        preview: "/showcase/brand.gif",
+        preview: "/showcase/brand.webp",
         previewStill: "/showcase/brand.png",
         previewAlt: "The pixel turnip mascot, gently swaying",
         pixelArt: true,
@@ -42,7 +43,7 @@ const projects: Project[] = [
         description:
             "A free spell and character companion for fifth edition players: search every spell in the SRD, keep a spellbook for each character and take it to the table as an accessible PDF or printable spell cards. In English and Italian, offline, with no account and no tracking.",
         href: "https://locanda.quest/",
-        preview: "/showcase/locanda.gif",
+        preview: "/showcase/locanda.webp",
         previewStill: "/showcase/locanda.png",
         previewAlt: "The innkeeper, Locanda's pixel-art mascot, waving, dozing over a mug, scratching his head and holding a snuffed candle",
         pixelArt: true,
@@ -53,7 +54,7 @@ const projects: Project[] = [
         description:
             "Turns any photo into a pixel art grid on a retro palette (NES, PICO-8, Game Boy) and exports a printable cross stitch pattern as PNG, CSV or Markdown.",
         href: "https://turnipmedia-pixel-pattern-generator.netlify.app/",
-        preview: "/showcase/pixel-pattern-generator.jpg",
+        preview: "/showcase/pixel-pattern-generator.webp",
         previewAlt: "The generator turning a sunset landscape into a 32 by 24 pixel grid",
         tech: ["Next.js", "Tailwind CSS", "Python", "FastAPI", "Pillow"],
     },
@@ -62,7 +63,7 @@ const projects: Project[] = [
         description:
             "A tiny pixel-art virtual pet: a goat that gets hungry, sleepy and lonely. Walk it around its pen, feed it turnips, play and cuddle to keep it happy, with the keyboard or by tapping the controls.",
         href: "/goat",
-        preview: "/showcase/goat.gif",
+        preview: "/showcase/goat.webp",
         previewStill: "/showcase/goat.png",
         previewAlt: "A pixel-art goat walking across the screen",
         pixelArt: true,
@@ -73,7 +74,7 @@ const projects: Project[] = [
         description:
             "An open-source React component library with a soft pastel, kawaii look. Built on Radix primitives, axe-tested and checked against WCAG AA, strictly typed, themeable through design tokens and tree-shakable.",
         href: "https://chibi-ui.netlify.app/",
-        preview: "/showcase/chibi-ui.jpg",
+        preview: "/showcase/chibi-ui.webp",
         previewAlt: "The ChibiUI homepage with a smiling cat mascot and the headline “Serious components, adorably dressed.”",
         tech: ["React", "TypeScript", "Radix UI", "Tailwind CSS", "Design tokens"],
     },
@@ -82,7 +83,7 @@ const projects: Project[] = [
         description:
             "My illustrations: cute, cosy scenes in soft pastel colours, with a watercolour feel. Quiet everyday moments, cups of coffee and favourite characters, drawn one little sketch at a time and shared on Instagram.",
         href: "https://www.instagram.com/disegnetti.salati",
-        preview: "/showcase/illustrations.jpg",
+        preview: "/showcase/illustrations.webp",
         previewAlt: "Illustration: a girl with round glasses and blue-tipped hair sits at a café table with a cup of coffee, across from a round yellow puppy in a brown beret with a pudding",
         tech: ["Procreate"],
     },
@@ -96,7 +97,7 @@ export const workProjects: Project[] = [
         description:
             "Led the website redesign and its migration to Next.js and Storyblok; I own the internal component library the pages are built from.",
         href: "https://truelayer.com/",
-        preview: "/showcase/truelayer.jpg",
+        preview: "/showcase/truelayer.webp",
         previewAlt: "The truelayer.com homepage",
         tech: ["Next.js", "React", "Storyblok", "Design system"],
     },
@@ -106,7 +107,7 @@ export const workProjects: Project[] = [
         description:
             "Worked on the institutional web apps and the subscription management flows, built on a shared component library.",
         href: "https://www.arduino.cc/",
-        preview: "/showcase/arduino.jpg",
+        preview: "/showcase/arduino.webp",
         previewAlt: "The arduino.cc homepage",
         tech: ["Next.js", "DatoCMS", "Component library"],
     },

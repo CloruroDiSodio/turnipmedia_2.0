@@ -1,4 +1,4 @@
-# Builds public/showcase/brand.gif (and brand.png, its still frame for
+# Builds public/showcase/brand.webp (and brand.png, its still frame for
 # reduced motion), the brand identity card's preview: the turnip in the
 # middle, idly drifting and bobbing, its leaves swaying a beat behind.
 #
@@ -40,14 +40,17 @@ def frame(t):
     return image.resize((W * SCALE, H * SCALE), Image.NEAREST).convert('RGB')
 
 images = [frame(i / FRAMES) for i in range(FRAMES)]
+# Animated WebP, lossless: pixel art keeps its exact colours, and the file is
+# a fraction of the GIF's size.
 images[0].save(
-    f'{ROOT}/public/showcase/brand.gif',
+    f'{ROOT}/public/showcase/brand.webp',
     save_all=True,
     append_images=images[1:],
     duration=MS,
     loop=0,
-    optimize=True,
-    disposal=1,
+    lossless=True,
+    quality=100,
+    method=6,
 )
 images[0].save(f'{ROOT}/public/showcase/brand.png', optimize=True)
 print(f'{FRAMES} frames, {FRAMES * MS / 1000:.1f}s')
