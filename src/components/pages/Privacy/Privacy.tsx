@@ -66,7 +66,7 @@ const Privacy = () => (
 
                 <h3>Links to other sites</h3>
                 <p>
-                    This site links to GitHub, LinkedIn, CodePen, Ko-fi and to projects hosted
+                    This site links to GitHub, LinkedIn, CodePen, Instagram, Ko-fi and to projects hosted
                     elsewhere. They are plain links, not embeds: those sites receive data only if you
                     follow a link, and their own privacy policies apply.
                 </p>
@@ -146,7 +146,7 @@ const Privacy = () => (
 
                 <h3>Link ad altri siti</h3>
                 <p>
-                    Il sito contiene link a GitHub, LinkedIn, CodePen, Ko-fi e a progetti ospitati
+                    Il sito contiene link a GitHub, LinkedIn, CodePen, Instagram, Ko-fi e a progetti ospitati
                     altrove. Sono semplici link, non contenuti incorporati: quei siti ricevono dati
                     solo se segui un link, e si applicano le loro privacy policy.
                 </p>

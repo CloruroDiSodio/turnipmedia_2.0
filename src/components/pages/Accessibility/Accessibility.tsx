@@ -64,7 +64,7 @@ const Accessibility = () => (
                         read than a standard font.
                     </li>
                     <li>
-                        Linked sites (GitHub, LinkedIn, CodePen, Ko-fi and projects hosted
+                        Linked sites (GitHub, LinkedIn, CodePen, Instagram, Ko-fi and projects hosted
                         elsewhere) are outside my control and have their own accessibility.
                     </li>
                 </ul>
@@ -153,7 +153,7 @@ const Accessibility = () => (
                         trovare meno leggibile di un font standard.
                     </li>
                     <li>
-                        I siti collegati (GitHub, LinkedIn, CodePen, Ko-fi e progetti ospitati
+                        I siti collegati (GitHub, LinkedIn, CodePen, Instagram, Ko-fi e progetti ospitati
                         altrove) non dipendono da me e hanno un proprio livello di accessibilità.
                     </li>
                 </ul>

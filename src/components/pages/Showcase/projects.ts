@@ -77,6 +77,15 @@ const projects: Project[] = [
         previewAlt: "The ChibiUI homepage with a smiling cat mascot and the headline “Serious components, adorably dressed.”",
         tech: ["React", "TypeScript", "Radix UI", "Tailwind CSS", "Design tokens"],
     },
+    {
+        title: "Disegnetti Salati",
+        description:
+            "My illustrations: cute, cosy scenes in soft pastel colours, with a watercolour feel. Quiet everyday moments, cups of coffee and favourite characters, drawn one little sketch at a time and shared on Instagram.",
+        href: "https://www.instagram.com/disegnetti.salati",
+        preview: "/showcase/illustrations.jpg",
+        previewAlt: "Illustration: a girl with round glasses and blue-tipped hair sits at a café table with a cup of coffee, across from a round yellow puppy in a brown beret with a pudding",
+        tech: ["Procreate"],
+    },
 ];
 
 // Sites I worked on as part of a company team. Cards are shown in this order.
