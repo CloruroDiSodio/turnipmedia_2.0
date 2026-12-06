@@ -4,6 +4,8 @@ import {
     BiPlanet, BiGame, BiRocket, BiAtom, BiMap, BiCodeAlt, BiLayer,
     BiBot, BiPalette, BiWorld,
 } from 'react-icons/bi';
+import YearsSince from '../../atoms/YearsSince/YearsSince';
+import { yearsSince } from '../../atoms/YearsSince/countYears';
 import './Resume.scss';
 
 type Job = {
@@ -30,22 +32,9 @@ const skills: { label: string; icon: ReactNode; items: string[] }[] = [
     { label: 'Design & collaboration', icon: <BiPalette aria-hidden="true" />, items: ['Figma', 'Sketch', 'Photoshop', 'Agile/Scrum', 'Mentorship', 'Code reviews'] },
 ];
 
-// Full years elapsed since a date (also used for the age).
-const yearsSince = (dateString: string): number => {
-    const today = new Date();
-    const date = new Date(dateString);
-
-    let years = today.getFullYear() - date.getFullYear();
-    const monthDifference = today.getMonth() - date.getMonth();
-
-    // If the current month is before the anniversary month, or if it's the
-    // same month but the day hasn't come yet, the year isn't complete.
-    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < date.getDate())) {
-        years--;
-    }
-
-    return years;
-}
+// Dates behind the stats; the counts are kept current by YearsSince.
+const BIRTH_DATE = '1994-06-24';
+const CODING_SINCE = '2019-06-01';
 
 // bg="" skips Badge's default bg-primary (an !important background), so the
 // site palette applies instead (same trick as ProjectCard).
@@ -75,11 +64,11 @@ const Resume = () => {
                     <dl className="resume__stats">
                         <div>
                             <dt>Age</dt>
-                            <dd>{yearsSince('1994-06-24')}</dd>
+                            <dd><YearsSince date={BIRTH_DATE} built={yearsSince(BIRTH_DATE)} /></dd>
                         </div>
                         <div>
                             <dt>Years coding</dt>
-                            <dd>{yearsSince('2019-06-01')}+</dd>
+                            <dd><YearsSince date={CODING_SINCE} built={yearsSince(CODING_SINCE)} />+</dd>
                         </div>
                     </dl>
                 </div>
