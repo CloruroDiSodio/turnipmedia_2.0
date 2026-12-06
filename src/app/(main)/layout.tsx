@@ -25,7 +25,10 @@ export default function MainLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <footer className="site-footer">
-        <Link href="/privacy/">Privacy</Link>
+        <ul className="site-footer__links">
+          <li><Link href="/privacy/">Privacy</Link></li>
+          <li><Link href="/accessibility/">Accessibility</Link></li>
+        </ul>
       </footer>
     </>
   );

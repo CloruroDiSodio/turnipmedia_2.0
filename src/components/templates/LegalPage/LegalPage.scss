@@ -1,6 +1,7 @@
-// Long-form text: same gutters as the contacts page, a narrower measure and
-// a larger line height so the notice stays readable.
-.privacy {
+// Long-form notices (privacy, accessibility): same gutters as the contacts
+// page, a narrower measure and a larger line height so the text stays
+// readable.
+.legal-page {
   max-width: 720px;
   margin: 80px 10% 60px;
   font-size: 20px;
@@ -51,8 +52,13 @@
       color: var(--purple);
     }
 
-    p {
+    p,
+    ul {
       margin-bottom: 8px;
+    }
+
+    li + li {
+      margin-top: 4px;
     }
   }
 

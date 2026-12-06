@@ -1,40 +1,19 @@
-import './Privacy.scss';
+import LegalPage, { ExternalLink, Mail } from '../../templates/LegalPage/LegalPage';
 
-const EMAIL = "den.moscon@gmail.com";
-const UPDATED = {en: "6 December 2026", it: "6 dicembre 2026"};
 const NETLIFY_PRIVACY = "https://www.netlify.com/privacy/";
 const GARANTE = "https://www.garanteprivacy.it/";
-
-// External links open in a new tab, like the ones on the contacts page.
-const ExternalLink = ({href, children, newTab}: {href: string; children: string; newTab: string}) => (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-        {children}
-        <span className="visually-hidden"> ({newTab})</span>
-    </a>
-);
-
-const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>;
 
 // The privacy notice (GDPR art. 13) in English and Italian on one page. The
 // site sets no cookies and runs no analytics: the only personal data are the
 // hosting provider's request logs and any email a visitor chooses to send.
 // Keep both languages in step when anything here changes.
-const Privacy = () => {
-    return (
-        <div className="privacy">
-            <header className="privacy__header">
-                <h1 className="privacy__title">Privacy</h1>
-                <nav aria-label="Language">
-                    <ul className="privacy__languages">
-                        <li><a href="#english">English</a></li>
-                        <li><a href="#italiano" hrefLang="it" lang="it">Italiano</a></li>
-                    </ul>
-                </nav>
-            </header>
-
-            <section id="english" className="privacy__notice" aria-labelledby="english-title">
-                <h2 id="english-title" className="privacy__language-title">Privacy notice</h2>
-                <p className="privacy__updated">Last updated: {UPDATED.en}</p>
+const Privacy = () => (
+    <LegalPage
+        title="Privacy"
+        english={{
+            heading: "Privacy notice",
+            updated: "6 December 2026",
+            children: <>
                 <p>
                     In short: this site sets no cookies, runs no analytics or ads, and I don&apos;t
                     store anything about you. The only personal data involved are the technical logs
@@ -107,11 +86,12 @@ const Privacy = () => {
                     If the site starts handling data differently, this page will be updated and the
                     date above will change.
                 </p>
-            </section>
-
-            <section id="italiano" className="privacy__notice" lang="it" aria-labelledby="italiano-title">
-                <h2 id="italiano-title" className="privacy__language-title">Informativa privacy</h2>
-                <p className="privacy__updated">Ultimo aggiornamento: {UPDATED.it}</p>
+            </>,
+        }}
+        italian={{
+            heading: "Informativa privacy",
+            updated: "6 dicembre 2026",
+            children: <>
                 <p>
                     In breve: questo sito non usa cookie, non ha sistemi di analisi o pubblicità e io
                     non salvo nulla su di te. Gli unici dati personali coinvolti sono i log tecnici
@@ -186,9 +166,9 @@ const Privacy = () => {
                     Se il sito inizierà a trattare i dati in modo diverso, questa pagina verrà
                     aggiornata e la data qui sopra cambierà.
                 </p>
-            </section>
-        </div>
-    );
-};
+            </>,
+        }}
+    />
+);
 
 export default Privacy;

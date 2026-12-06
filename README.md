@@ -29,7 +29,7 @@ Serves the production build locally on [http://localhost:3000](http://localhost:
 ## Project Structure
 
 - `src/app` — Next.js App Router: root `layout.tsx` (site-wide metadata, self-hosted font, global styles) and routes.
-  - `(main)/` — route group for `/`, `/resume`, `/showcase`, `/contacts` and `/privacy` (the GDPR notice, in English and Italian); its `layout.tsx` renders the skip link, particles background, header menu, the `<main>` landmark and a footer linking to `/privacy` (replacing the old `App.js` pathname check).
+  - `(main)/` — route group for `/`, `/resume`, `/showcase`, `/contacts`, `/privacy` (the GDPR notice) and `/accessibility` (the accessibility statement), both in English and Italian on the shared `templates/LegalPage`; its `layout.tsx` renders the skip link, particles background, header menu, the `<main>` landmark and a footer linking to the two notices (replacing the old `App.js` pathname check).
   - `goat/` — a bare route with no header/particles; its page component renders its own `<main>`.
   - `not-found.tsx` — the 404 page, exported as `out/404.html`, which Netlify serves for any missing URL. It renders inside the `(main)` layout; the turnip-pulling game lives in `src/components/pages/NotFound/`.
   - `seo.ts` — site URL/name and the `pageMetadata()` helper every route uses for its metadata.
@@ -59,6 +59,8 @@ Target: WCAG 2.2 AA. What is in place, and what to keep doing when changing page
 - **Color contrast** — text needs at least 4.5:1 and icons/UI parts 3:1. `--light-purple` fails on white, so do not use it for text or icons.
 - **Motion** — under `prefers-reduced-motion: reduce` the particles stop (`motion.disable` in `Particles.tsx`) and CSS transitions and animations are cut short (`index.scss`).
 - **Language** — the document is `lang="en"`. Italian content (sound titles) is marked `lang="it"`.
+
+The public accessibility statement (`/accessibility`, `components/pages/Accessibility/`) lists what is in place and the known limitations: keep it in step with this section, in both languages.
 
 `npm test` checks each page with axe and asserts the landmark and h1 rules. Axe catches roughly a third of WCAG issues, so also try keyboard-only navigation and a screen reader on any new interactive feature.
 

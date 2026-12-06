@@ -68,11 +68,20 @@ body:has(> .site-footer) {
   }
 }
 
-// A single quiet link on the left, clear of the background controls that
+// A couple of quiet links on the left, clear of the background controls that
 // float in the bottom-right corner.
 .site-footer {
   padding: 0 20px max(20px, env(safe-area-inset-bottom));
   font-size: 18px;
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
   a {
     color: var(--gray);
