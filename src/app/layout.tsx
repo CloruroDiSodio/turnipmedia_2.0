@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { VT323 } from "next/font/google";
 import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
-// Global CSS — import order here IS the cascade order, mirroring the original
-// CRA page (index.html <head> Bootstrap 4 CDN link first, bundled CSS after):
-// 1. vendored Bootstrap 4 (CDN copy), 2. npm Bootstrap 5 (react-bootstrap), 3. site.
-// If these ever load out of order, Bootstrap's `:root` variables (--teal/--gray)
-// and `body` font-family override the site palette and the VT323 font.
-import "../vendor/bootstrap-4.3.1.min.css";
+// Global CSS — import order here IS the cascade order: Bootstrap 5 (used by
+// react-bootstrap) first, then the site. If they ever load out of order,
+// Bootstrap's `body` font-family overrides the VT323 font.
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../index.scss";
 // The root not-found page is part of every route's tree, so Next.js preloads

@@ -81,7 +81,7 @@ The site is a static export with no server code, forms, auth or user input, so m
   - Styles allow `'unsafe-inline'` because React renders `style=""` attributes into the static HTML.
   - HSTS leaves out `includeSubDomains`/`preload` because it does not know whether every subdomain of `turnipmedia.net` serves HTTPS. Add them once that is confirmed.
 - **A03 Injection / XSS** — there is no user input. The only `dangerouslySetInnerHTML` is the static JSON-LD on the home page, escaped so it cannot close its `<script>` tag. Keep it that way: never put unescaped dynamic data into it.
-- **A06 Vulnerable Components** — `npm audit --omit=dev` reports no vulnerabilities. `npm audit` flags a moderate DoS advisory in `sprintf-js`, which only reaches the project through Jest's coverage tooling (`babel-plugin-istanbul` → `js-yaml@3` → `argparse@1`). No patched version exists, it never ships to the site, and it only runs on our own test files, so it is an accepted risk. The vendored `src/vendor/bootstrap-4.3.1.min.css` is CSS only; the Bootstrap 4 CVEs affect its JavaScript, which is not used.
+- **A06 Vulnerable Components** — `npm audit --omit=dev` reports no vulnerabilities. `npm audit` flags a moderate DoS advisory in `sprintf-js`, which only reaches the project through Jest's coverage tooling (`babel-plugin-istanbul` → `js-yaml@3` → `argparse@1`). No patched version exists, it never ships to the site, and it only runs on our own test files, so it is an accepted risk.
 - **Privacy / third parties** — the VT323 font is self-hosted through `next/font` (downloaded at build time), so visitors make no requests to Google or any other third party.
 
 ## Deployment
