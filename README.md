@@ -38,6 +38,7 @@ Serves the production build locally on [http://localhost:3000](http://localhost:
 - `src/components/pages/Showcase/projects.ts` — the projects shown as cards on `/showcase`. To add one, append an entry and put its preview image or GIF in `public/showcase/` (the CSP only allows same-origin images). For an animated preview, also add a still frame as `previewStill`: it is shown instead when the visitor prefers reduced motion.
 - `src/components/pages/Goat/` — the Goat Companion game; its [README](src/components/pages/Goat/README.md) explains how the goat behaves, saves, and stays accessible.
 - `src/__tests__/` — cross-page tests (accessibility).
+- `src/base.scss` — element defaults and the few helpers the site uses (headings, `.visually-hidden`, `.badge`, the Appetta buttons and grid, a handful of spacing utilities), taken from Bootstrap 5 so the framework itself is not a dependency. Loaded before `index.scss`. Using another Bootstrap class means adding it here first.
 - `src/index.scss` — global styles (imported by the root layout), including the skip link and the reduced-motion rules.
 - `scripts/csp-headers.mjs` — postbuild step that generates the CSP.
 - `scripts/goat-sprites.py` — builds the goat's sprite sheets (`public/goat-v2.png` and `public/goat-props.png`) from the original `public/goat.png`, which it leaves untouched. Not part of the build: run it by hand after changing the poses, with Pillow in a local venv (`.venv/` is git-ignored):
@@ -53,7 +54,7 @@ Serves the production build locally on [http://localhost:3000](http://localhost:
 
 Target: WCAG 2.2 AA. What is in place, and what to keep doing when changing pages:
 
-- **Landmarks and headings** — every page has one `<main>` and exactly one `<h1>`, and heading levels are not skipped. When a heading needs to look smaller or bigger, keep the right level and use Bootstrap's `.h1`–`.h6` classes. The header menu is a `<nav aria-label="Main">`, preceded by a "Skip to main content" link.
+- **Landmarks and headings** — every page has one `<main>` and exactly one `<h1>`, and heading levels are not skipped. When a heading needs to look smaller or bigger, keep the right level and use the `.h1`–`.h6` classes (`src/base.scss`). The header menu is a `<nav aria-label="Main">`, preceded by a "Skip to main content" link.
 - **Names for controls** — icon-only links and buttons need an `aria-label` (see `Contacts.tsx` and the goat controls), and decorative icons get `aria-hidden="true"`. Links that open a new tab say so in their label and use `rel="noopener noreferrer"`.
 - **Keyboard** — anything clickable is a `<button>` or `<a>`, never a `<div>`/`<kbd>` with `onClick`. The resume's scrollable box is focusable so it can be scrolled with the keyboard. Menu links show a focus ring and set `aria-current="page"` when active.
 - **Color contrast** — text needs at least 4.5:1 and icons/UI parts 3:1. `--light-purple` fails on white, so do not use it for text or icons.

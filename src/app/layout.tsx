@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { VT323 } from "next/font/google";
 import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
-// Global CSS — import order here IS the cascade order: Bootstrap 5 (used by
-// react-bootstrap) first, then the site. If they ever load out of order,
-// Bootstrap's `body` font-family overrides the VT323 font.
-import "bootstrap/dist/css/bootstrap.min.css";
+// Global CSS — import order here IS the cascade order: the element defaults
+// and helpers taken from Bootstrap (base.scss) first, then the site. If they
+// ever load out of order, base.scss's `body` font-family overrides VT323.
+import "../base.scss";
 import "../index.scss";
 // The root not-found page is part of every route's tree, so Next.js preloads
 // its stylesheets on every page: the 404's own, TextLink's, and the (main)

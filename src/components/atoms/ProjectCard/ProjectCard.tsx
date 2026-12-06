@@ -1,4 +1,3 @@
-import Badge from "react-bootstrap/Badge";
 import type { Project } from "../../pages/Showcase/projects";
 import "./ProjectCard.scss";
 
@@ -39,10 +38,8 @@ const ProjectCard = ({ title, description, href, preview, previewStill, previewA
                 {role && <p className="project-card__role">{role}</p>}
                 <p className="project-card__tech">
                     <span className="visually-hidden">Built with: </span>
-                    {/* bg="" skips Badge's default bg-primary (an !important
-                        background), so the site palette applies instead. */}
                     {tech.map((name) => (
-                        <Badge key={name} bg="" className="project-card__badge">{name}</Badge>
+                        <span key={name} className="badge project-card__badge">{name}</span>
                     ))}
                 </p>
                 <p className="project-card__description">{description}</p>

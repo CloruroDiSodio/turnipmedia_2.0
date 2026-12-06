@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import Badge from 'react-bootstrap/Badge';
 import {
     BiPlanet, BiGame, BiRocket, BiAtom, BiMap, BiCodeAlt, BiLayer,
     BiBot, BiPalette, BiWorld,
@@ -36,10 +35,9 @@ const skills: { label: string; icon: ReactNode; items: string[] }[] = [
 const BIRTH_DATE = '1994-06-24';
 const CODING_SINCE = '2019-06-01';
 
-// bg="" skips Badge's default bg-primary (an !important background), so the
-// site palette applies instead (same trick as ProjectCard).
+// A skill chip: .badge (base.scss) with the site palette's background.
 const Tag = ({ children }: { children: ReactNode }) => (
-    <Badge bg="" className="resume__badge">{children}</Badge>
+    <span className="badge resume__badge">{children}</span>
 );
 
 const Resume = () => {
