@@ -28,7 +28,7 @@ const career: Job[] = [
 const skills: { label: string; icon: ReactNode; items: string[] }[] = [
     { label: 'Frontend engineering', icon: <BiCodeAlt aria-hidden="true" />, items: ['React.js', 'Next.js', 'TypeScript', 'Gatsby', 'HTML5', 'CSS3/SASS'] },
     { label: 'Architecture & CMS', icon: <BiLayer aria-hidden="true" />, items: ['Storyblok', 'DatoCMS', 'Design systems', 'Micro-frontends', 'Swagger/OpenAPI'] },
-    { label: 'Developer experience & AI', icon: <BiBot aria-hidden="true" />, items: ['Claude Code', 'Figma MCP', 'Git/Gitflow', 'CI/CD', 'Toolchain optimization'] },
+    { label: 'Developer experience & AI', icon: <BiBot aria-hidden="true" />, items: ['Claude Code', 'Figma MCP', 'Python', 'Git/Gitflow', 'CI/CD', 'Toolchain optimization'] },
     { label: 'Design & collaboration', icon: <BiPalette aria-hidden="true" />, items: ['Figma', 'Sketch', 'Photoshop', 'Agile/Scrum', 'Mentorship', 'Code reviews'] },
 ];
 
@@ -106,7 +106,7 @@ const Resume = () => {
                     <BiAtom aria-hidden="true" /> Studies
                 </h2>
                 <div className="resume-card__body">
-                    <p className="resume__period">2016 - 2019 &middot; Three-year diploma</p>
+                    <p className="resume__period">2016 - 2019 &middot; Three-year program</p>
                     <h3 className="resume__company">
                         Scuola Internazionale di Comics
                         <span className="resume__location">
