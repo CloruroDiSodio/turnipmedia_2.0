@@ -10,6 +10,7 @@ import { loadParticlesLinksInteraction } from "@tsparticles/interaction-particle
 import { loadExternalRepulseInteraction } from "@tsparticles/interaction-external-repulse";
 import { loadMotionPlugin } from "@tsparticles/plugin-motion";
 import { loadResponsivePlugin } from "@tsparticles/plugin-responsive";
+import { eagerModules } from "./eagerModules";
 
 // Only the tsParticles pieces the background uses, instead of a full bundle:
 // basic (circles, movement, colour, opacity and size), image shapes for the
@@ -17,6 +18,10 @@ import { loadResponsivePlugin } from "@tsparticles/plugin-responsive";
 // switch and the phone layout. Module-level, so the reference stays stable:
 // ParticlesProvider throws if its init callback changes.
 const loadPlugins = async (engine: Engine) => {
+    // Reading the list keeps those modules in this chunk (see eagerModules.js).
+    if (eagerModules.some((module) => !module)) {
+        throw new Error("tsParticles: a bundled module is missing");
+    }
     await loadBasic(engine);
     await loadInteractivityPlugin(engine);
     await Promise.all([
