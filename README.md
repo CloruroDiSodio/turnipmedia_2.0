@@ -57,7 +57,7 @@ Target: WCAG 2.2 AA. What is in place, and what to keep doing when changing page
 - **Names for controls** — icon-only links and buttons need an `aria-label` (see `Contacts.tsx` and the goat controls), and decorative icons get `aria-hidden="true"`. Links that open a new tab say so in their label and use `rel="noopener noreferrer"`.
 - **Keyboard** — anything clickable is a `<button>` or `<a>`, never a `<div>`/`<kbd>` with `onClick`. The resume's scrollable box is focusable so it can be scrolled with the keyboard. Menu links show a focus ring and set `aria-current="page"` when active.
 - **Color contrast** — text needs at least 4.5:1 and icons/UI parts 3:1. `--light-purple` fails on white, so do not use it for text or icons.
-- **Motion** — under `prefers-reduced-motion: reduce` the particles stop (`motion.disable` in `Particles.tsx`) and CSS transitions and animations are cut short (`index.scss`).
+- **Motion** — under `prefers-reduced-motion: reduce` the particles stop (`motion.disable` in `particlesOptions.ts`) and CSS transitions and animations are cut short (`index.scss`).
 - **Language** — the document is `lang="en"`. Italian content (sound titles) is marked `lang="it"`.
 
 The public accessibility statement (`/accessibility`, `components/pages/Accessibility/`) lists what is in place and the known limitations: keep it in step with this section, in both languages.

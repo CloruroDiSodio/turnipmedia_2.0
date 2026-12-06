@@ -9,16 +9,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-// Full viewport from the first paint. tsparticles measures the canvas before
-// it applies its own full-screen style: in a box with no size the canvas has
-// its default 300px width, so the phone layout (fewer particles) was picked,
-// then ~0.5s later its ResizeObserver saw the real width and rebuilt every
-// particle in a new position, which looked like a glitch after loading.
+// The particles background: a fixed, full-viewport layer behind the page.
+// tsParticles' own full-screen mode is off (particlesOptions.ts): its canvas
+// fills this wrapper, so it has the viewport's size from the first paint.
+// (An unsized wrapper once let the library measure a 300px canvas, pick the
+// phone layout, then rebuild every particle half a second later.)
 #tsparticles {
   position: fixed;
   inset: 0;
   z-index: -100;
   pointer-events: none;
+
+  // Inline by default, which would leave a line-height gap under it.
+  canvas {
+    display: block;
+  }
 }
 
 // Hidden until focused, so keyboard users can jump past the header menu.
