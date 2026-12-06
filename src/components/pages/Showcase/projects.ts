@@ -47,7 +47,7 @@ const projects: Project[] = [
         previewStill: "/showcase/locanda.png",
         previewAlt: "The innkeeper, Locanda's pixel-art mascot, waving, dozing over a mug, scratching his head and holding a snuffed candle",
         pixelArt: true,
-        tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "next-intl", "IndexedDB"],
+        tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "IndexedDB"],
     },
     {
         title: "Pixel Art & Pattern Generator",
