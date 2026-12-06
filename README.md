@@ -29,7 +29,7 @@ Serves the production build locally on [http://localhost:3000](http://localhost:
 ## Project Structure
 
 - `src/app` — Next.js App Router: root `layout.tsx` (site-wide metadata, self-hosted font, global styles) and routes.
-  - `(main)/` — route group for `/`, `/resume`, `/showcase` and `/contacts`; its `layout.tsx` renders the skip link, particles background, header menu and the `<main>` landmark (replacing the old `App.js` pathname check).
+  - `(main)/` — route group for `/`, `/resume`, `/showcase`, `/contacts` and `/privacy` (the GDPR notice, in English and Italian); its `layout.tsx` renders the skip link, particles background, header menu, the `<main>` landmark and a footer linking to `/privacy` (replacing the old `App.js` pathname check).
   - `goat/` — a bare route with no header/particles; its page component renders its own `<main>`.
   - `not-found.tsx` — the 404 page, exported as `out/404.html`, which Netlify serves for any missing URL. It renders inside the `(main)` layout; the turnip-pulling game lives in `src/components/pages/NotFound/`.
   - `seo.ts` — site URL/name and the `pageMetadata()` helper every route uses for its metadata.

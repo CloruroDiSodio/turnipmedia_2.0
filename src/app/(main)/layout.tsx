@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import HeaderMenu from "../../components/molecules/HeaderMenu/HeaderMenu";
 import ParticlesBg from "../../components/atoms/ParticlesBg/Particles";
 import BackgroundToggle from "../../components/atoms/BackgroundToggle/BackgroundToggle";
@@ -23,6 +24,9 @@ export default function MainLayout({ children }: { children: ReactNode }) {
       <main id="main-content" tabIndex={-1}>
         {children}
       </main>
+      <footer className="site-footer">
+        <Link href="/privacy/">Privacy</Link>
+      </footer>
     </>
   );
 }

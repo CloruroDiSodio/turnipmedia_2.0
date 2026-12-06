@@ -4,6 +4,7 @@ import MainLayout from "../app/(main)/layout";
 import Home from "../components/pages/Home/Home";
 import Resume from "../components/pages/Resume/Resume";
 import Contacts from "../components/pages/Contacts/Contacts";
+import Privacy from "../components/pages/Privacy/Privacy";
 import Showcase from "../components/pages/Showcase/Showcase";
 import Brand from "../components/pages/Brand/Brand";
 import Appetta from "../components/pages/Appetta/Appetta";
@@ -35,6 +36,7 @@ const pages = {
   "/showcase": <MainLayout><Showcase /></MainLayout>,
   "/showcase/brand": <MainLayout><Brand /></MainLayout>,
   "/contacts": <MainLayout><Contacts /></MainLayout>,
+  "/privacy": <MainLayout><Privacy /></MainLayout>,
   "/appetta": <Appetta />,
   "/goat": <GoatPage />,
   "404": <NotFoundPage />,

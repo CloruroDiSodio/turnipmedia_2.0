@@ -53,6 +53,40 @@ body {
   padding-bottom: 64px;
 }
 
+// Pages with the footer fill at least the viewport, and <main> takes up the
+// slack, so on a short page (the homepage) the footer sits at the bottom of
+// the screen instead of right under the content. Scoped with :has so the
+// goat and appetta pages, which lay out their own body, are untouched.
+body:has(> .site-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  > #main-content {
+    flex: 1 0 auto;
+  }
+}
+
+// A single quiet link on the left, clear of the background controls that
+// float in the bottom-right corner.
+.site-footer {
+  padding: 0 20px max(20px, env(safe-area-inset-bottom));
+  font-size: 18px;
+
+  a {
+    color: var(--gray);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--purple);
+    }
+  }
+}
+
 // The skip-link target is focused programmatically (tabIndex -1); it is not
 // interactive, so it should not show a focus ring.
 #main-content:focus {
