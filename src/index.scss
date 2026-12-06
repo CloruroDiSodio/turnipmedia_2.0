@@ -9,9 +9,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+// Full viewport from the first paint. tsparticles measures the canvas before
+// it applies its own full-screen style: in a box with no size the canvas has
+// its default 300px width, so the phone layout (fewer particles) was picked,
+// then ~0.5s later its ResizeObserver saw the real width and rebuilt every
+// particle in a new position, which looked like a glitch after loading.
 #tsparticles {
-  position: absolute;
+  position: fixed;
+  inset: 0;
   z-index: -100;
+  pointer-events: none;
 }
 
 // Hidden until focused, so keyboard users can jump past the header menu.
