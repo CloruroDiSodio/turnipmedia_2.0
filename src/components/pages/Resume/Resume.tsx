@@ -45,7 +45,7 @@ const Tag = ({ children }: { children: ReactNode }) => (
 const Resume = () => {
     return (
         <div className="resume">
-            <h1 id="resume-title" className="visually-hidden">Resume</h1>
+            <h1 id="resume-title" className="visually-hidden">Resume of Denise Moscon</h1>
 
             <section className="resume-card resume-card--profile" aria-labelledby="resume-profile">
                 <h2 className="resume-card__header" id="resume-profile">

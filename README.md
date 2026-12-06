@@ -69,7 +69,8 @@ The public accessibility statement (`/accessibility`, `components/pages/Accessib
 - **Metadata** — the root layout sets the defaults: `metadataBase`, a `%s | Denise Moscon` title template, Open Graph and Twitter card, icons and manifest. Each route exports `metadata` built with `pageMetadata({ title, description, path })` from `src/app/seo.ts`, which sets its title, description, canonical URL and social cards. Next.js merges metadata shallowly, so a page's `openGraph` replaces the root one; that is why the helper re-applies `baseOpenGraph`.
 - **Canonical URLs** use a trailing slash (`/resume/`) because `trailingSlash: true` makes the export serve each page at that path.
 - **Sitemap and robots** — `sitemap.xml` and `robots.txt` are generated from `src/app/sitemap.ts` and `src/app/robots.ts`. **When adding a route, add it to `sitemap.ts`.**
-- **Structured data** — the home page embeds schema.org `Person` JSON-LD linking the GitHub, LinkedIn, CodePen, Instagram and Ko-fi profiles.
+- **Structured data** — the home page embeds a schema.org JSON-LD graph: a `WebSite`, a `ProfilePage` and the `Person` it is about (name, job, employer, portrait, skills), with `sameAs` linking the GitHub, LinkedIn, CodePen, Instagram and Ko-fi profiles. Keep it in step with the resume and the contacts page.
+- **Searches for the name** — the full name "Denise Moscon" appears in the default title, at the start of the home description (`HOME_DESCRIPTION` in `seo.ts`), in the home page's visible text and in the resume's heading. Keep it there: it is what people search for.
 
 ## Security
 

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { VT323 } from "next/font/google";
-import { SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
+import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
 // Global CSS — import order here IS the cascade order, mirroring the original
 // CRA page (index.html <head> Bootstrap 4 CDN link first, bundled CSS after):
 // 1. vendored Bootstrap 4 (CDN copy), 2. npm Bootstrap 5 (react-bootstrap), 3. site.
@@ -29,8 +29,7 @@ export const metadata: Metadata = {
     default: "Denise Moscon | Senior Frontend Engineer",
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Senior frontend engineer based near Milan: React, Next.js, TypeScript, headless CMSs and design systems",
+  description: HOME_DESCRIPTION,
   keywords: [
     "front-end",
     "sviluppo front-end",
@@ -78,7 +77,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...baseOpenGraph,
     title: "Denise Moscon | Senior Frontend Engineer",
-    description: "Senior Frontend Engineer based near Milan",
+    description: HOME_DESCRIPTION,
     url: "/",
   },
   twitter: {
