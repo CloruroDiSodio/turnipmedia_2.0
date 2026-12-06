@@ -365,6 +365,10 @@
       color: #5d6d7e; // #abb2b9 failed WCAG AA contrast on #fdfdfd
       margin-top: 1.5rem;
     }
+
+    .note + .note {
+      margin-top: 0.5rem;
+    }
   }
 }
 

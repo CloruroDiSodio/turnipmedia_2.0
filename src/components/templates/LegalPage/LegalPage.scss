@@ -1,0 +1,89 @@
+// Long-form notices (privacy, accessibility): same gutters as the contacts
+// page, a narrower measure and a larger line height so the text stays
+// readable.
+.legal-page {
+  max-width: 720px;
+  margin: 80px 10% 60px;
+  font-size: 20px;
+  line-height: 1.35;
+
+  @media (min-width: 1200px) {
+    margin-left: 20%;
+  }
+
+  @media (max-width: 575.98px) {
+    margin: 40px 0;
+    padding: 0 20px;
+  }
+
+  &__header {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin-bottom: 12px;
+    font-family: inherit;
+    font-size: 60px;
+    line-height: 1;
+  }
+
+  &__languages {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Each language in a card, in the showcase style.
+  &__notice {
+    margin-bottom: 40px;
+    padding: 20px 24px 24px;
+    background: #fff;
+    border: 2px solid var(--gray);
+    border-radius: 8px;
+    box-shadow: 6px 6px 0 var(--teal);
+
+    h3 {
+      margin: 24px 0 6px;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--purple);
+    }
+
+    p,
+    ul {
+      margin-bottom: 8px;
+    }
+
+    li + li {
+      margin-top: 4px;
+    }
+  }
+
+  &__language-title {
+    margin-bottom: 4px;
+    font-family: inherit;
+    font-size: 36px;
+  }
+
+  &__updated {
+    font-size: 18px;
+    color: var(--green);
+  }
+
+  a {
+    color: var(--gray);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--purple);
+    }
+  }
+}

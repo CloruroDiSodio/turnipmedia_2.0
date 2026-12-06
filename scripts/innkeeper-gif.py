@@ -1,7 +1,7 @@
-# Builds public/showcase/locanda.gif (and locanda.png, its still frame for
+# Builds public/showcase/locanda.webp (and locanda.png, its still frame for
 # reduced motion), the Locanda card's preview: the innkeeper, Locanda's
 # mascot, going through his four poses (welcome, sleepy, lost, offline).
-# The pixel grids and colours are read from the Locanda repo, so the GIF
+# The pixel grids and colours are read from the Locanda repo, so the preview
 # matches the real mascot.
 #
 #   python3 -m venv .venv && .venv/bin/pip install pillow
@@ -49,14 +49,17 @@ def frame(grid):
     return image.resize((W * SCALE, H * SCALE), Image.NEAREST).convert('RGB')
 
 images = [frame(grid) for frames in POSES.values() for _ in range(LOOPS) for grid in frames]
+# Animated WebP, lossless: pixel art keeps its exact colours, and the file is
+# a fraction of the GIF's size.
 images[0].save(
-    f'{ROOT}/public/showcase/locanda.gif',
+    f'{ROOT}/public/showcase/locanda.webp',
     save_all=True,
     append_images=images[1:],
     duration=MS,
     loop=0,
-    optimize=True,
-    disposal=1,
+    lossless=True,
+    quality=100,
+    method=6,
 )
 images[0].save(f'{ROOT}/public/showcase/locanda.png', optimize=True)
 print(f'{", ".join(POSES)}: {len(images)} frames, {len(images) * MS / 1000:.1f}s')

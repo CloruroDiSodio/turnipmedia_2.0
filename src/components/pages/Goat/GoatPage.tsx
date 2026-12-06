@@ -30,6 +30,7 @@ import {
     cleanName,
 } from "./goatState";
 import type { Facing, GoatState, SavedGoat, Trick } from "./goatState";
+import Link from "next/link";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 import { playBleat } from "./bleat";
 
@@ -451,6 +452,12 @@ const GoatPage = () => {
                         Shortcuts work once you&apos;ve clicked or tabbed into this page.<br />
                         Cuddles and jumps make {goat.name || "the goat"} happy, turnips fill it up and naps restore its energy.
                         A tired goat won&apos;t do tricks. Left alone, it wanders off, then dozes.
+                    </p>
+                    {/* This page has no site footer, so the notices are linked here. */}
+                    <p className="note">
+                        {goat.name || "Your goat"} is saved only in this browser.{" "}
+                        <Link href="/privacy/">Privacy</Link> ·{" "}
+                        <Link href="/accessibility/">Accessibility</Link>
                     </p>
                 </div>
             </div>

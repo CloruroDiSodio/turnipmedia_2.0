@@ -12,6 +12,8 @@ const routes: { path: string; priority: number }[] = [
   { path: "/showcase/brand/", priority: 0.4 },
   { path: "/contacts/", priority: 0.6 },
   { path: "/goat/", priority: 0.3 },
+  { path: "/privacy/", priority: 0.1 },
+  { path: "/accessibility/", priority: 0.1 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

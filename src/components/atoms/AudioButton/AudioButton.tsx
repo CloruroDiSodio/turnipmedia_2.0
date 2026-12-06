@@ -1,7 +1,5 @@
 "use client";
 
-import {Button} from "react-bootstrap";
-
 interface AudioButtonItem {
     index: number;
     url: string;
@@ -25,12 +23,14 @@ const AudioButton = ({item}: AudioButtonProps) => {
     }
 
     return (
-        <Button
-            variant={index%2 === 0 ? 'success' : 'danger'}
-            size="lg" type="button" onClick={start} className="me-1 mt-1"
+        // Alternating green and red, in the .btn styles of base.scss.
+        <button
+            type="button"
+            className={`btn btn-lg ${index % 2 === 0 ? "btn-success" : "btn-danger"} me-1 mt-1`}
+            onClick={start}
         >
             {title}
-        </Button>
+        </button>
     )
 }
 

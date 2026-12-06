@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import { VT323 } from "next/font/google";
-import { SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
-// Global CSS — import order here IS the cascade order, mirroring the original
-// CRA page (index.html <head> Bootstrap 4 CDN link first, bundled CSS after):
-// 1. vendored Bootstrap 4 (CDN copy), 2. npm Bootstrap 5 (react-bootstrap), 3. site.
-// If these ever load out of order, Bootstrap's `:root` variables (--teal/--gray)
-// and `body` font-family override the site palette and the VT323 font.
-import "../vendor/bootstrap-4.3.1.min.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+import { HOME_DESCRIPTION, SITE_NAME, SITE_URL, baseOpenGraph } from "./seo";
+// Global CSS — import order here IS the cascade order: the element defaults
+// and helpers taken from Bootstrap (base.scss) first, then the site. If they
+// ever load out of order, base.scss's `body` font-family overrides VT323.
+import "../base.scss";
 import "../index.scss";
+// The root not-found page is part of every route's tree, so Next.js preloads
+// its stylesheets on every page: the 404's own, TextLink's, and the (main)
+// layout's (header menu, menu links, background toggle), since the 404 renders
+// inside that layout. Wherever those styles are not otherwise used (any page
+// but the 404 and the home page; the goat and appetta pages for the layout),
+// Chrome then warns "preloaded but not used". Bundling them with the global
+// CSS costs the same bytes (the preload downloaded them anyway) and keeps the
+// console clean.
+import "../components/atoms/TextLink/TextLink.scss";
+import "../components/atoms/MenuLink/MenuLink.scss";
+import "../components/atoms/BackgroundToggle/BackgroundToggle.scss";
+import "../components/molecules/HeaderMenu/HeaderMenu.scss";
+import "../components/pages/NotFound/NotFound.scss";
 
 // Self-hosted at build time by next/font: no request to Google Fonts at
 // runtime (no visitor IP sent to a third party, no external origin in the
@@ -29,8 +39,7 @@ export const metadata: Metadata = {
     default: "Denise Moscon | Senior Frontend Engineer",
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Senior frontend engineer based near Milan: React, Next.js, TypeScript, headless CMSs and design systems",
+  description: HOME_DESCRIPTION,
   keywords: [
     "front-end",
     "sviluppo front-end",
@@ -78,7 +87,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...baseOpenGraph,
     title: "Denise Moscon | Senior Frontend Engineer",
-    description: "Senior Frontend Engineer based near Milan",
+    description: HOME_DESCRIPTION,
     url: "/",
   },
   twitter: {

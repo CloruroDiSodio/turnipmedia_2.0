@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://turnipmedia.net";
 export const SITE_NAME = "Denise Moscon";
+// Starts with the full name: it is what people search for, and Google often
+// shows this text under the result.
+export const HOME_DESCRIPTION =
+  "Denise Moscon, senior frontend engineer based near Milan: React, Next.js, TypeScript, headless CMSs and design systems.";
 
 const OG_IMAGE = {
   url: "/preview.png",

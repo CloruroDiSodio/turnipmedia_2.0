@@ -9,9 +9,21 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+// The particles background: a fixed, full-viewport layer behind the page.
+// tsParticles' own full-screen mode is off (particlesOptions.ts): its canvas
+// fills this wrapper, so it has the viewport's size from the first paint.
+// (An unsized wrapper once let the library measure a 300px canvas, pick the
+// phone layout, then rebuild every particle half a second later.)
 #tsparticles {
-  position: absolute;
+  position: fixed;
+  inset: 0;
   z-index: -100;
+  pointer-events: none;
+
+  // Inline by default, which would leave a line-height gap under it.
+  canvas {
+    display: block;
+  }
 }
 
 // Hidden until focused, so keyboard users can jump past the header menu.
@@ -44,6 +56,49 @@ body {
 // last line or link.
 #main-content {
   padding-bottom: 64px;
+}
+
+// Pages with the footer fill at least the viewport, and <main> takes up the
+// slack, so on a short page (the homepage) the footer sits at the bottom of
+// the screen instead of right under the content. Scoped with :has so the
+// goat and appetta pages, which lay out their own body, are untouched.
+body:has(> .site-footer) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  > #main-content {
+    flex: 1 0 auto;
+  }
+}
+
+// A couple of quiet links on the left, clear of the background controls that
+// float in the bottom-right corner.
+.site-footer {
+  padding: 0 20px max(20px, env(safe-area-inset-bottom));
+  font-size: 18px;
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--gray);
+    text-decoration: underline;
+    text-decoration-color: var(--teal);
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--purple);
+    }
+  }
 }
 
 // The skip-link target is focused programmatically (tabIndex -1); it is not

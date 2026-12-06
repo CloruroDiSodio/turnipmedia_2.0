@@ -16,7 +16,7 @@ const Portrait = () => {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     className="portrait__img portrait__img--hi"
-                    src="/home/portrait.jpg"
+                    src="/home/portrait.webp"
                     alt={teaBreak ? "" : "Illustrated self-portrait of Denise: round glasses, blue-tipped hair, green sweater, smiling"}
                     width={601}
                     height={760}
@@ -24,7 +24,7 @@ const Portrait = () => {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                     className="portrait__img portrait__img--tea"
-                    src="/home/portrait-tea.jpg"
+                    src="/home/portrait-tea.webp"
                     alt={teaBreak ? "Illustrated self-portrait of Denise sitting cross-legged, sipping a steaming cup of tea" : ""}
                     width={601}
                     height={760}

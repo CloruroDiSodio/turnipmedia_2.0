@@ -29,15 +29,16 @@ Serves the production build locally on [http://localhost:3000](http://localhost:
 ## Project Structure
 
 - `src/app` — Next.js App Router: root `layout.tsx` (site-wide metadata, self-hosted font, global styles) and routes.
-  - `(main)/` — route group for `/`, `/resume`, `/showcase` and `/contacts`; its `layout.tsx` renders the skip link, particles background, header menu and the `<main>` landmark (replacing the old `App.js` pathname check).
+  - `(main)/` — route group for `/`, `/resume`, `/showcase`, `/contacts`, `/privacy` (the GDPR notice) and `/accessibility` (the accessibility statement), both in English and Italian on the shared `templates/LegalPage`; its `layout.tsx` renders the skip link, particles background, header menu, the `<main>` landmark and a footer linking to the two notices (replacing the old `App.js` pathname check).
   - `goat/` — a bare route with no header/particles; its page component renders its own `<main>`.
   - `not-found.tsx` — the 404 page, exported as `out/404.html`, which Netlify serves for any missing URL. It renders inside the `(main)` layout; the turnip-pulling game lives in `src/components/pages/NotFound/`.
   - `seo.ts` — site URL/name and the `pageMetadata()` helper every route uses for its metadata.
   - `sitemap.ts`, `robots.ts` — generate `sitemap.xml` and `robots.txt` at build time.
 - `src/components/{atoms,molecules,pages}` — atomic-design components; route `page.tsx` files are thin wrappers around them that also export the route's `metadata`.
-- `src/components/pages/Showcase/projects.ts` — the projects shown as cards on `/showcase`. To add one, append an entry and put its preview image or GIF in `public/showcase/` (the CSP only allows same-origin images). For an animated preview, also add a still frame as `previewStill`: it is shown instead when the visitor prefers reduced motion.
+- `src/components/pages/Showcase/projects.ts` — the projects shown as cards on `/showcase`. To add one, append an entry and put its preview in `public/showcase/` as WebP in a 16:10 frame, 960 × 600 for screenshots (the CSP only allows same-origin images). Convert photos and screenshots with `cwebp -q 82 -m 6 -sharp_yuv`, and animations with `gif2webp -m 6 -min_size` (lossless, which keeps pixel art exact). For an animated preview, also add a still frame as `previewStill`: it is shown instead when the visitor prefers reduced motion.
 - `src/components/pages/Goat/` — the Goat Companion game; its [README](src/components/pages/Goat/README.md) explains how the goat behaves, saves, and stays accessible.
 - `src/__tests__/` — cross-page tests (accessibility).
+- `src/base.scss` — element defaults and the few helpers the site uses (headings, `.visually-hidden`, `.badge`, the Appetta buttons and grid, a handful of spacing utilities), taken from Bootstrap 5 so the framework itself is not a dependency. Loaded before `index.scss`. Using another Bootstrap class means adding it here first.
 - `src/index.scss` — global styles (imported by the root layout), including the skip link and the reduced-motion rules.
 - `scripts/csp-headers.mjs` — postbuild step that generates the CSP.
 - `scripts/goat-sprites.py` — builds the goat's sprite sheets (`public/goat-v2.png` and `public/goat-props.png`) from the original `public/goat.png`, which it leaves untouched. Not part of the build: run it by hand after changing the poses, with Pillow in a local venv (`.venv/` is git-ignored):
@@ -53,12 +54,14 @@ Serves the production build locally on [http://localhost:3000](http://localhost:
 
 Target: WCAG 2.2 AA. What is in place, and what to keep doing when changing pages:
 
-- **Landmarks and headings** — every page has one `<main>` and exactly one `<h1>`, and heading levels are not skipped. When a heading needs to look smaller or bigger, keep the right level and use Bootstrap's `.h1`–`.h6` classes. The header menu is a `<nav aria-label="Main">`, preceded by a "Skip to main content" link.
+- **Landmarks and headings** — every page has one `<main>` and exactly one `<h1>`, and heading levels are not skipped. When a heading needs to look smaller or bigger, keep the right level and use the `.h1`–`.h6` classes (`src/base.scss`). The header menu is a `<nav aria-label="Main">`, preceded by a "Skip to main content" link.
 - **Names for controls** — icon-only links and buttons need an `aria-label` (see `Contacts.tsx` and the goat controls), and decorative icons get `aria-hidden="true"`. Links that open a new tab say so in their label and use `rel="noopener noreferrer"`.
 - **Keyboard** — anything clickable is a `<button>` or `<a>`, never a `<div>`/`<kbd>` with `onClick`. The resume's scrollable box is focusable so it can be scrolled with the keyboard. Menu links show a focus ring and set `aria-current="page"` when active.
 - **Color contrast** — text needs at least 4.5:1 and icons/UI parts 3:1. `--light-purple` fails on white, so do not use it for text or icons.
-- **Motion** — under `prefers-reduced-motion: reduce` the particles stop (`motion.disable` in `Particles.tsx`) and CSS transitions and animations are cut short (`index.scss`).
+- **Motion** — under `prefers-reduced-motion: reduce` the particles stop (`motion.disable` in `particlesOptions.ts`) and CSS transitions and animations are cut short (`index.scss`).
 - **Language** — the document is `lang="en"`. Italian content (sound titles) is marked `lang="it"`.
+
+The public accessibility statement (`/accessibility`, `components/pages/Accessibility/`) lists what is in place and the known limitations: keep it in step with this section, in both languages.
 
 `npm test` checks each page with axe and asserts the landmark and h1 rules. Axe catches roughly a third of WCAG issues, so also try keyboard-only navigation and a screen reader on any new interactive feature.
 
@@ -67,7 +70,8 @@ Target: WCAG 2.2 AA. What is in place, and what to keep doing when changing page
 - **Metadata** — the root layout sets the defaults: `metadataBase`, a `%s | Denise Moscon` title template, Open Graph and Twitter card, icons and manifest. Each route exports `metadata` built with `pageMetadata({ title, description, path })` from `src/app/seo.ts`, which sets its title, description, canonical URL and social cards. Next.js merges metadata shallowly, so a page's `openGraph` replaces the root one; that is why the helper re-applies `baseOpenGraph`.
 - **Canonical URLs** use a trailing slash (`/resume/`) because `trailingSlash: true` makes the export serve each page at that path.
 - **Sitemap and robots** — `sitemap.xml` and `robots.txt` are generated from `src/app/sitemap.ts` and `src/app/robots.ts`. **When adding a route, add it to `sitemap.ts`.**
-- **Structured data** — the home page embeds schema.org `Person` JSON-LD linking the GitHub, LinkedIn, CodePen and Ko-fi profiles.
+- **Structured data** — the home page embeds a schema.org JSON-LD graph: a `WebSite`, a `ProfilePage` and the `Person` it is about (name, job, employer, portrait, skills), with `sameAs` linking the GitHub, LinkedIn, CodePen, Instagram and Ko-fi profiles. Keep it in step with the resume and the contacts page.
+- **Searches for the name** — the full name "Denise Moscon" appears in the default title, at the start of the home description (`HOME_DESCRIPTION` in `seo.ts`), in the home page's visible text and in the resume's heading. Keep it there: it is what people search for.
 
 ## Security
 
@@ -78,7 +82,7 @@ The site is a static export with no server code, forms, auth or user input, so m
   - Styles allow `'unsafe-inline'` because React renders `style=""` attributes into the static HTML.
   - HSTS leaves out `includeSubDomains`/`preload` because it does not know whether every subdomain of `turnipmedia.net` serves HTTPS. Add them once that is confirmed.
 - **A03 Injection / XSS** — there is no user input. The only `dangerouslySetInnerHTML` is the static JSON-LD on the home page, escaped so it cannot close its `<script>` tag. Keep it that way: never put unescaped dynamic data into it.
-- **A06 Vulnerable Components** — `npm audit --omit=dev` reports no vulnerabilities. `npm audit` flags a moderate DoS advisory in `sprintf-js`, which only reaches the project through Jest's coverage tooling (`babel-plugin-istanbul` → `js-yaml@3` → `argparse@1`). No patched version exists, it never ships to the site, and it only runs on our own test files, so it is an accepted risk. The vendored `src/vendor/bootstrap-4.3.1.min.css` is CSS only; the Bootstrap 4 CVEs affect its JavaScript, which is not used.
+- **A06 Vulnerable Components** — `npm audit --omit=dev` reports no vulnerabilities. `npm audit` flags a moderate DoS advisory in `sprintf-js`, which only reaches the project through Jest's coverage tooling (`babel-plugin-istanbul` → `js-yaml@3` → `argparse@1`). No patched version exists, it never ships to the site, and it only runs on our own test files, so it is an accepted risk.
 - **Privacy / third parties** — the VT323 font is self-hosted through `next/font` (downloaded at build time), so visitors make no requests to Google or any other third party.
 
 ## Deployment
